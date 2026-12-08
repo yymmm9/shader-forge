@@ -1,5 +1,32 @@
 # Changelog
 
+## 2026-12-08 — Ink preset 还原度四轮：注入生命周期 + 节奏校准
+
+### Changed
+
+- **Ink 场景结构再重写**：对照 `demo/v2glsl-fidelity/extraction.md` 的 v1 差距清单，把「圆形噪声团 + 平行窗帘柱」改为「一次注入—伞盖扩张—下沉—汇入底部」的循环叙事：
+  - 中央墨团有显式下沉轨迹、横向伞盖、菜花底缘、内部纤维与孔洞
+  - 左侧长期粗墨轨、中央 feeder column、右侧 sepia 分枝柱分离；柱体加粗糙边缘、束状内纹与低频游走
+  - 残墨改为区域性 cloudWeb（低频云为主、纤维为辅，mask 限制分布），减少全屏毛线噪声
+  - 底部 murk 保留团块、透光洞和蓝灰阴影；水体改冷蓝灰玻璃容器感
+- **Ink 时间节奏校准**：`getShaderLoopTime` 仅对 Ink 使用 1/8 scene clock；默认 8s timeline 下播放 1 个无缝注入循环，16s timeline 更接近参考片段真实节奏。preview 与 PNG/JPG export 使用同一时间映射
+- **同步** `public/shaders/ink-in-water.frag` 与 app 内嵌 Ink fragment 分支；补齐 ink 噪声函数的 octaves 重载，修复内嵌版编译失败
+- **证据随仓落地**：`demo/v2glsl-fidelity/` 包含参考抽帧、v1 对照、v2 独立/app 最终帧、三方对照图、量化表、交互 preview 与 ux-gate 走查证据
+
+### Known limitations
+
+- 残墨 L<180 覆盖率仍高于参考（standalone 88–94%、app 84–90%，reference 61–80%）；本轮停在「长期脏水感」与「不过度糊灰」的折中点
+- 参考视频是持续积累的单向沉降，shader 必须无缝循环；循环末尾回到较干净状态是本质限制，不假装等于真实 74s 积累
+- app 内嵌 valueNoise 版与独立 `.frag` gradient/Shadertoy 风格版结构一致但不是像素一致；真实流体分叉与湍流细节只能风格化近似
+
+### Verification
+
+- `npx tsc --noEmit` 0 错误
+- vitest `src/app`：683 passed / 4 failed；4 个失败均为本轮前既有基线失败（Settings section 命名契约 2 个、section-title fixture 1 个、control applicability fixture 1 个），Ink 相关 worklog contract 单测通过
+- headless Chrome + SwiftShader：独立 `.frag` 与 app 内嵌版编译链接通过，最终批量截帧 `ready=true`、`shaderError=null`
+- Yab 真浏览器打开 `demo/v2glsl-fidelity/ink-preview.html` 确认非黑屏，拖动 time 滑杆后画面与 label 更新；验证 tab 已关闭
+- ux-gate：Cold flow 3 步与 normal/error 截图在 `demo/v2glsl-fidelity/ux/`；empty/loading/overflow 不适用原因记录在 `ux-walkthrough.json`
+
 ## 2026-11-13 — Ink preset 还原度三轮：密度层重组 + 双墨色
 
 ### Changed

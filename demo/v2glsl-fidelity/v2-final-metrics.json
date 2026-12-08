@@ -1,0 +1,227 @@
+[
+  {
+    "label": "58s ref / cycle 0",
+    "reference": {
+      "meanRGB": [
+        133.2,
+        133.6,
+        146.3
+      ],
+      "inkLt180": 61.6,
+      "blackLt80": 26.5,
+      "topMidBottomLt150": [
+        27.7,
+        25.2,
+        82.5
+      ]
+    },
+    "v2Standalone": {
+      "meanRGB": [
+        126.9,
+        131.2,
+        142.7
+      ],
+      "inkLt180": 88.5,
+      "blackLt80": 16.2,
+      "topMidBottomLt150": [
+        24.7,
+        48.3,
+        87.5
+      ]
+    },
+    "v2AppEmbedded": {
+      "meanRGB": [
+        127.5,
+        132.0,
+        143.4
+      ],
+      "inkLt180": 85.2,
+      "blackLt80": 22.9,
+      "topMidBottomLt150": [
+        23.3,
+        20.7,
+        84.7
+      ]
+    }
+  },
+  {
+    "label": "62s ref / cycle .25",
+    "reference": {
+      "meanRGB": [
+        108.8,
+        108.2,
+        117.5
+      ],
+      "inkLt180": 76.8,
+      "blackLt80": 37.6,
+      "topMidBottomLt150": [
+        46.2,
+        52.1,
+        80.7
+      ]
+    },
+    "v2Standalone": {
+      "meanRGB": [
+        109.1,
+        112.8,
+        123.0
+      ],
+      "inkLt180": 93.7,
+      "blackLt80": 27.5,
+      "topMidBottomLt150": [
+        33.6,
+        74.5,
+        91.6
+      ]
+    },
+    "v2AppEmbedded": {
+      "meanRGB": [
+        112.0,
+        115.9,
+        126.1
+      ],
+      "inkLt180": 83.8,
+      "blackLt80": 33.0,
+      "topMidBottomLt150": [
+        28.8,
+        60.0,
+        84.1
+      ]
+    }
+  },
+  {
+    "label": "66s ref / cycle .5",
+    "reference": {
+      "meanRGB": [
+        98.9,
+        98.0,
+        105.7
+      ],
+      "inkLt180": 80.3,
+      "blackLt80": 44.1,
+      "topMidBottomLt150": [
+        42.7,
+        57.5,
+        88.3
+      ]
+    },
+    "v2Standalone": {
+      "meanRGB": [
+        100.6,
+        103.7,
+        112.8
+      ],
+      "inkLt180": 93.8,
+      "blackLt80": 37.8,
+      "topMidBottomLt150": [
+        33.6,
+        66.9,
+        99.6
+      ]
+    },
+    "v2AppEmbedded": {
+      "meanRGB": [
+        102.8,
+        106.0,
+        115.0
+      ],
+      "inkLt180": 88.5,
+      "blackLt80": 41.7,
+      "topMidBottomLt150": [
+        25.2,
+        54.3,
+        99.5
+      ]
+    }
+  },
+  {
+    "label": "70s ref / cycle .75",
+    "reference": {
+      "meanRGB": [
+        99.0,
+        98.2,
+        106.5
+      ],
+      "inkLt180": 76.8,
+      "blackLt80": 46.1,
+      "topMidBottomLt150": [
+        35.5,
+        53.3,
+        98.3
+      ]
+    },
+    "v2Standalone": {
+      "meanRGB": [
+        100.3,
+        103.2,
+        111.9
+      ],
+      "inkLt180": 93.0,
+      "blackLt80": 38.8,
+      "topMidBottomLt150": [
+        30.7,
+        63.0,
+        98.7
+      ]
+    },
+    "v2AppEmbedded": {
+      "meanRGB": [
+        102.2,
+        105.3,
+        114.1
+      ],
+      "inkLt180": 90.0,
+      "blackLt80": 40.3,
+      "topMidBottomLt150": [
+        29.3,
+        38.5,
+        97.4
+      ]
+    }
+  },
+  {
+    "label": "74s ref / cycle end",
+    "reference": {
+      "meanRGB": [
+        106.8,
+        105.8,
+        114.5
+      ],
+      "inkLt180": 76.9,
+      "blackLt80": 40.6,
+      "topMidBottomLt150": [
+        30.1,
+        47.6,
+        97.9
+      ]
+    },
+    "v2Standalone": {
+      "meanRGB": [
+        126.8,
+        131.2,
+        142.6
+      ],
+      "inkLt180": 88.4,
+      "blackLt80": 16.1,
+      "topMidBottomLt150": [
+        24.7,
+        47.9,
+        87.5
+      ]
+    },
+    "v2AppEmbedded": {
+      "meanRGB": [
+        127.5,
+        132.0,
+        143.4
+      ],
+      "inkLt180": 85.3,
+      "blackLt80": 22.9,
+      "topMidBottomLt150": [
+        23.2,
+        20.7,
+        84.8
+      ]
+    }
+  }
+]

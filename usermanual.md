@@ -43,9 +43,9 @@ Shader Forge 是一个把文字或图片变成动态 shader 视觉效果的网�
   - `Coil`：侧视弹簧螺旋（STG 风格）
   - `Stripes`：竖条百叶窗波浪（STG 风格）
   - `Ascension`：镀铬液态金属字 —— 拱形排布、锐利明暗条纹、边缘彩虹色散、熔边波动与外发光（复刻 Pegassi Ascension 封面字效）
-  - `Ink`：程序化水墨入水 —— 左侧粗墨轨与 sepia 分枝墨柱下坠、纤维质墨团随循环生长沉降、缠丝残留与稀疏挂丝、帘幕弥散与底部积墨，不读取文字/图片纹理的纯数学场景（video→GLSL 复刻，自包含 shader 文件见 `public/shaders/ink-in-water.frag`，复刻手册见 `docs/video2glsl/ink-fidelity.md`）
+  - `Ink`：程序化水墨入水 —— 不读取文字/图片纹理的纯数学场景。画面按「顶部注入 → 蘑菇状墨团扩张 → 下沉 → 汇入底部沉积」循环：左侧有长期粗墨轨，中央有供给柱，右侧有偏褐色的 sepia 分枝墨柱；水体为冷蓝灰玻璃容器感，底部积墨保留透光洞和蓝灰阴影。自包含 shader 文件见 `public/shaders/ink-in-water.frag`，复刻手册见 `docs/video2glsl/ink-fidelity.md`。
 - **Amount / Scale / Phase**：效果强度、空间尺度与相位偏移，拖动滑杆实时预览。
-- **Speed**：动画速率（每秒钟的循环周期数），0 为静止画面。
+- **Speed**：动画速率（每秒钟的循环周期数），0 为静止画面。`Ink` 为了贴近参考视频节奏会内部放慢场景时钟：默认 8 秒循环播放一次完整注入过程；把 Timeline Duration 调到 16 秒时，节奏更接近参考片段的真实 16 秒。
 
 ## 底部操作栏
 
