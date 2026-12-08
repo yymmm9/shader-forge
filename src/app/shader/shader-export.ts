@@ -43,7 +43,7 @@ export const shaderForgeExportRenderer: ToolcraftProductExportRenderer = {
             scale: params.scale,
             source,
             sourceTransform: transform,
-            time: getShaderLoopTime(state.timeline, params.speed),
+            time: getShaderLoopTime(state.timeline, params.speed, params.effect),
           })
         ) {
           throw new Error(

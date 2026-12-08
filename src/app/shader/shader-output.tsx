@@ -53,7 +53,7 @@ export function ShaderForgeOutput(): React.JSX.Element {
   const interacting = useToolcraftViewportInteractionActive();
   const sourceAsset = getShaderSourceImageAsset(state);
   const params = React.useMemo(() => getShaderParams(state), [state]);
-  const loopTime = getShaderLoopTime(state.timeline, params.speed);
+  const loopTime = getShaderLoopTime(state.timeline, params.speed, params.effect);
   const typographyKey = JSON.stringify(
     state.values["text.typography"] ?? null,
   );

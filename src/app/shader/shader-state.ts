@@ -121,11 +121,13 @@ export function getShaderSceneRect(
 export function getShaderLoopTime(
   timeline: ReadonlyToolcraftState["timeline"],
   speed: number,
+  effect?: ShaderEffectPreset,
 ): number {
   if (speed <= 0) return 0;
+  const effectTimeScale = effect === "ink" ? 0.125 : 1;
   const cycles = Math.max(
     1,
-    Math.round(speed * timeline.durationSeconds),
+    Math.round(speed * timeline.durationSeconds * effectTimeScale),
   );
   return getToolcraftTimelineLoopProgress(timeline) * cycles;
 }

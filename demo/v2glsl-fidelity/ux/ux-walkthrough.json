@@ -1,0 +1,40 @@
+{
+  "coldSteps": [
+    "open ink-preview.html in browser",
+    "confirm initial canvas render is non-black",
+    "drag time slider to 8.00 and confirm canvas/label update"
+  ],
+  "notApplicable": {
+    "empty": "demo has no data collection or empty input state",
+    "loading": "local static shader compiles synchronously; no async loading state",
+    "overflow": "single fixed canvas plus one slider; no scrollable content"
+  },
+  "results": [
+    {
+      "state": "normal/initial",
+      "file": "/Users/yiming/orca/workspaces/shader-forge/shader-forge-v2glsl-fidelity/demo/v2glsl-fidelity/ux/ux-01-normal-t0.png",
+      "ready": true,
+      "shaderError": null
+    },
+    {
+      "state": "normal/slider-interaction",
+      "file": "/Users/yiming/orca/workspaces/shader-forge/shader-forge-v2glsl-fidelity/demo/v2glsl-fidelity/ux/ux-02-slider-t8.png",
+      "label": "time\n8.00",
+      "centerPixelRGBA": [
+        67,
+        70,
+        78,
+        255
+      ],
+      "shaderError": null
+    },
+    {
+      "state": "error/intentional-compile-failure",
+      "file": "/Users/yiming/orca/workspaces/shader-forge/shader-forge-v2glsl-fidelity/demo/v2glsl-fidelity/ux/ux-03-error-compile.png",
+      "shaderError": "ERROR: 0:620: 'mainImage' : no matching overloaded function found\n\u0000"
+    }
+  ],
+  "consoleErrors": [
+    "ERROR: 0:620: 'mainImage' : no matching overloaded function found\n\u0000"
+  ]
+}

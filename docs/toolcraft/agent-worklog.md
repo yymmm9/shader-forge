@@ -32,6 +32,26 @@ Active change: shader-forge-video2glsl-ink
   - Risk: ink 为无纹理场景，Source/Typography 控件对其无作用 —— 属预期的 preset 语义差异，手册已注明
   - Risk: SwiftShader 渲染验证形状/颜色足够，真 GPU 上噪声导数边缘可能略锐，不影响观感
 
+### Entry shader-forge-ink-fidelity-v4
+
+- Change ID: shader-forge-ink-fidelity-v4
+- Entry type: feature edit — 同一 ink preset 的保真返工，无控件/接口变化
+- Request: 「并没有很像，没有tweet里那么那么还原」；本 Orca 任务要求先提取对照，再按差距逐项修，证据落 `demo/v2glsl-fidelity/`
+- Task type: renderer feature — fragment 分支结构与独立 Shadertoy `.frag` 同步重写
+- User-visible result: `Ink` preset 从「圆形噪声团 + 平行窗帘墨柱 + 糊死底部」改为「一次注入—伞盖扩张—下沉—汇入底部」的循环叙事，保留透光水体、粗糙主柱、sepia 分枝与玻璃容器感
+- Source/reference checked: `demo/v2glsl-fidelity/extraction.md` 与 v1 并排图；参考窗口仍为 Wikimedia《Ink drops in water》58–74s
+- Reference inputs: 继承既有 Ink fidelity 口径——抽帧/量化统计 + 并排渲染，不走 reference:study（同类重建，非 runtime 逐帧克隆）
+- Docs/contracts read: `workflow.md`、`core/runtime-boundary.md`、`decision-contract.md`、`renderer-technique.md`、`core/performance.md`、`performance.md`、`AGENTS.md`
+- Contract rules applied: 只改 fragment 视觉分支、ink 时间映射、对应 acceptance 证据文案与离线 shader/demo 证据；控件、pipeline、performance envelope 结构不变
+- View interaction intent: non-spatial — 不变
+- Interaction ownership: 不变 — Effect/Timeline 归现有面板与 transport
+- Decision: 先重写独立 `.frag` 的中央墨团生命周期、显式粗糙主柱、区域性残墨云、透光 murk、冷蓝灰容器水体；经 headless 截帧与参考量化对照迭代后，把同构结构移植到 app 内嵌 valueNoise 版；Ink 的 scene clock 在默认 8s loop 中缩到 1/8，让循环叙事从「快速呼吸」改为「一次注入—伞盖扩张—下沉—汇入底部」
+- Alternatives rejected: 逐帧克隆或运行时使用视频纹理（超出无纹理 Video→GLSL 口径）；3D fluid sim/Navier–Stokes（成本与单 fragment 目标不符）；继续微调 v1 圆形噪声团（核心结构错误，微调无法成立）
+- State/output mapping: `effect.preset=ink` 仍走 ink fragment 分支；amount→整体墨密度、scale→空间频率、phase/speed→无缝循环相位；`getShaderLoopTime` 仅对 ink 使用 1/8 effectTimeScale，preview 与 PNG/JPG export 共用同一时间映射；控件、pipeline、pass 拓扑不变
+- Performance intent: ordinary-product-work
+- Verification: `npx tsc --noEmit` 0 错误；headless Chrome + SwiftShader 下独立 `.frag` 与 app 内嵌 fragment 编译链接通过且最终批量截帧 `ready=true`、`shaderError=null`；Yab 真浏览器打开 `demo/v2glsl-fidelity/ink-preview.html` 确认非黑屏并拖动 time 滑杆验证更新；证据落 `demo/v2glsl-fidelity/v2-final-triple-comparison.png`、`v2-final-metrics.json` 与 `ux/`
+- Risks: 16s 单向沉降被无缝循环艺术化为重复注入，exact fluid 分叉/混沌仍只能近似；app valueNoise 与 standalone gradientNoise 形态仍非像素一致；残墨覆盖率仍高于参考，报告需明说
+
 ### Entry shader-forge-ink-fidelity-v3
 
 - Change ID: shader-forge-ink-fidelity-v3

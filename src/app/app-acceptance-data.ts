@@ -16,7 +16,7 @@ export const appTransferMode: ToolcraftTransferMode = {
   animationIntent: {
     loopDuration: {
       evidence:
-        "One ambient shader cycle runs 2s at the default 0.5 cycles-per-second speed; the 8s loop holds exactly four integer cycles so first and last frames stitch at the wrap.",
+        "Most ambient shader cycles run 2s at the default 0.5 cycles-per-second speed; Ink scales its scene clock to 1/8 so the 8s loop holds one seamless injection cycle, and a 16s timeline preserves the reference pacing at the same speed.",
       seconds: 8,
       source: "product-derived",
     },
